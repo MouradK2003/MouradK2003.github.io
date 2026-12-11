@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mourad Ketata – Data & Applied AI</title>
+<meta name="description" content="Portfolio of Mourad Ketata, computer science engineering student (UTBM / KAIST) focused on data and applied AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F7; --card:#FFFFFF; --ink:#12203A; --muted:#55627A; --line:#D3DBE7; --accent:#2455F4; --accent-ink:#FFFFFF; --soft:#E0E8FB;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif; --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0C1424;--card:#142038;--ink:#E8EEFA;--muted:#9AA8C4;--line:#24324F;--accent:#6E93FF;--accent-ink:#0C1424;--soft:#1B2A4A}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0}
+nav .logo{font:800 1.1rem var(--display);text-decoration:none}
+nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-weight:500}
+nav ul a:hover{color:var(--ink)}
+.hero{padding:4rem 0 3.5rem}
+h1{font:800 clamp(2.8rem,9vw,6.2rem)/.95 var(--display);letter-spacing:-.035em;margin:0 0 1.5rem}
+.lead{max-width:36rem;font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+.pipe{margin-top:3.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--card)}
+.pipe div{padding:1.1rem 1.2rem;border-right:1.5px solid var(--ink);position:relative}
+.pipe div:last-child{border-right:0}
+.pipe b{display:block;font:600 1.05rem var(--display)}
+.pipe span{font-size:.9rem;color:var(--muted)}
+.pipe div::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:fill .7s ease-out forwards}
+.pipe div:nth-child(2)::after{animation-delay:.5s}.pipe div:nth-child(3)::after{animation-delay:1s}.pipe div:nth-child(4)::after{animation-delay:1.5s}
+@keyframes fill{to{transform:scaleX(1)}}
+section{padding:3.5rem 0;border-top:1.5px solid var(--line)}
+h2{font:800 clamp(1.8rem,4vw,2.5rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 2rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.about p{margin:0 0 1rem;max-width:34rem}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.facts li span:first-child{color:var(--muted)}
+.facts li span:last-child{font-weight:600;text-align:right}
+.project{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:2rem;margin-bottom:1.5rem}
+.project.main{border-color:var(--ink)}
+.status{display:inline-block;font-size:.85rem;font-weight:600;padding:.2rem .7rem;border-radius:999px;background:var(--soft);color:var(--accent);margin-bottom:.8rem}
+.project h3{font:800 1.8rem/1.15 var(--display);letter-spacing:-.02em;margin:0 0 .6rem}
+.project p{margin:0 0 1rem;max-width:42rem}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:0 0 1.2rem}
+.tags li{font-size:.85rem;padding:.2rem .65rem;border:1px solid var(--line);border-radius:6px;color:var(--muted)}
+.project a.more{font-weight:600;color:var(--accent)}
+.others{list-style:none;margin:0;padding:0}
+.others li{display:grid;grid-template-columns:14rem 1fr auto;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.others strong{font-family:var(--display);font-weight:600}
+.others span{color:var(--muted)}
+.others a{font-weight:600;color:var(--accent)}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.8rem 1rem}
+.timeline li::before{content:"";position:absolute;left:-1.4rem;top:.5rem;width:12px;height:12px;border-radius:50%;background:var(--accent);transform:translateX(-5px)}
+.timeline time{font-size:.9rem;color:var(--muted);font-weight:500}
+.timeline h3{font:600 1.2rem var(--display);margin:.1rem 0}
+.timeline p{margin:0;color:var(--muted);max-width:40rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
+.skills h3{font:600 1.05rem var(--display);margin:0 0 .5rem}
+.skills p{margin:0;color:var(--muted)}
+.contact p{font-size:1.25rem;max-width:34rem;margin:0 0 1.5rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1.5px solid var(--line)}
+@media (max-width:700px){
+  nav ul{gap:1rem;font-size:.95rem}
+  .pipe{grid-template-columns:1fr 1fr}
+  .pipe div:nth-child(2){border-right:0}
+  .pipe div:nth-child(-n+2){border-bottom:1.5px solid var(--ink)}
+  .about{grid-template-columns:1fr}
+  .others li{grid-template-columns:1fr;gap:.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pipe div::after{animation:none;transform:scaleX(1)}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main navigation">
+    <a class="logo" href="#top">M. Ketata</a>
+    <ul>
+      <li><a href="#projets">Projects</a></li>
+      <li><a href="#parcours">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Mourad<br>Ketata</h1>
+    <p class="lead">Computer science engineering student building data and applied AI solutions, from raw data to prediction.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projets">View my projects</a>
+      <a class="btn" href="https://github.com/MouradK2003" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mourad-ketata-362426247/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="cv.pdf">Download my résumé</a>
+    </div>
+    <div class="pipe" aria-label="My approach in four steps">
+      <div><b>Collect</b><span>sources and databases</span></div>
+      <div><b>Clean</b><span>reliable, structured data</span></div>
+      <div><b>Model</b><span>Scikit-Learn, Gradient Boosting, PyTorch</span></div>
+      <div><b>Deliver</b><span>usable results</span></div>
+    </div>
+  </header>
+
+  <section class="about" aria-labelledby="apropos">
+    <div>
+      <h2 id="apropos">About</h2>
+      <p>I am finishing my engineering degree at UTBM, with an exchange semester at KAIST (South Korea). My focus: data pipelines and machine learning applied to real-world problems.</p>
+      <p>I built an automated pricing model during an industry internship, and I am developing a personal predictive project alongside.</p>
+    </div>
+    <ul class="facts">
+      <li><span>Education</span><span>UTBM, Computer Science Engineering</span></li>
+      <li><span>Exchange</span><span>KAIST, Daejeon</span></li>
+      <li><span>Next internship</span><span>CGI, secure data</span></li>
+      <li><span>Languages</span><span>FR, AR, EN (C1+)</span></li>
+    </ul>
+  </section>
+
+  <section id="projets" aria-labelledby="h-projets">
+    <h2 id="h-projets">Projects</h2>
+
+    <article class="project main">
+      <span class="status">In progress</span>
+      <h3>KBO: data and predictive AI</h3>
+      <p>End-to-end personal project: data collection, storage, cleaning, and a predictive model evaluated on future data, followed by an online demo.</p>
+      <ul class="tags"><li>Python</li><li>Scikit-Learn</li><li>PostgreSQL</li><li>FastAPI</li><li>Docker</li></ul>
+      <a class="more" href="https://github.com/MouradK2003" target="_blank" rel="noopener">View code and demo</a>
+    </article>
+
+    <article class="project main">
+      <span class="status">Internship, Flowbird</span>
+      <h3>Automated pricing of sheet metal parts</h3>
+      <p>Quotes for industrial parts were calculated by hand. I cleaned and migrated unstructured legacy data into a SQLite database, then built a Python machine learning model that estimates prices automatically.</p>
+      <ul class="tags"><li>Python</li><li>Scikit-Learn</li><li>Gradient Boosting</li><li>SQLite</li></ul>
+      <p style="margin:0;color:var(--muted);font-size:.95rem">Code and results are confidential: the case study covers the approach, not internal figures.</p>
+    </article>
+
+    <h3 style="font:600 1.2rem var(--display);margin:2.5rem 0 .5rem">Other projects</h3>
+    <ul class="others">
+      <li><strong>Tekko, game AI</strong><span>AI agent for a board game, Python</span><a href="https://github.com/MouradK2003/IA41-Tekko" target="_blank" rel="noopener">Code</a></li>
+      <li><strong>Turing Machine</strong><span>Digital adaptation of the board game, Java</span><a href="https://github.com/MouradK2003/ap4b-turing-machine-game" target="_blank" rel="noopener">Code</a></li>
+      <li><strong>One Handed</strong><span>Digital card game, Java</span><a href="https://github.com/MouradK2003/CardGames" target="_blank" rel="noopener">Code</a></li>
+    </ul>
+  </section>
+
+  <section id="parcours" aria-labelledby="h-parcours">
+    <h2 id="h-parcours">Experience</h2>
+    <ol class="timeline">
+      <li><time>February – July 2027</time><h3>CGI, secure data internship</h3><p>Final-year graduation internship.</p></li>
+      <li><time>February – July 2026</time><h3>KAIST, Daejeon (South Korea)</h3><p>Computer science exchange: artificial intelligence, databases, sensing security.</p></li>
+      <li><time>Sept. 2025 – Feb. 2026</time><h3>Flowbird, data science internship</h3><p>End-to-end machine learning solution to automate industrial pricing.</p></li>
+      <li><time>Since Sept. 2022</time><h3>UTBM, Belfort-Montbéliard</h3><p>Computer science engineering degree. Certifications: CCNA (Cisco, 2025), Prompt Design in Vertex AI (Google Cloud, 2026).</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-comp">
+    <h2 id="h-comp">Skills</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><p>Python, Java, C++</p></div>
+      <div><h3>Machine learning</h3><p>PyTorch, Scikit-Learn, Gradient Boosting</p></div>
+      <div><h3>Databases</h3><p>PostgreSQL, MySQL, SQLite</p></div>
+      <div><h3>Networking</h3><p>CCNA: switching, routing, wireless</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Contact</h2>
+    <p>A question, an opportunity, a project? Get in touch.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:mouradketata21@gmail.com">mouradketata21@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/mourad-ketata-362426247/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Mourad Ketata</footer>
+</div>
+</body>
+</html>
